@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1"
+    />
+    <meta
+      name="description"
+      content="Portfolio of Naruboina Satish Kumar - Freelancer & Full Stack Web Developer."
+    />
+    <meta name="author" content="Naruboina Satish Kumar" />
+    <title>Satish Kumar | Freelancer & Full Stack Web Developer</title>
+    <style>
+      :root {
+        --bg: linear-gradient(135deg, #232526 0%, #414345 100%);
+        --text: #e0e7ef;
+        --dim: #a0aec0;
+        --accent: #00eaff;
+        --brand: #ff00cc;
+        --card: #22223b;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden; /* prevent horizontal scroll */
+      }
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 8%;
+        background: radial-gradient(
+          circle at 80% 20%,
+          rgba(139, 92, 246, 0.1),
+          transparent 40%
+        );
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+      .hero-content {
+        flex: 1;
+        max-width: 650px;
+      }
+      .hello {
+        color: var(--accent);
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        line-height: 1;
+        margin-bottom: 1rem;
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, #6366f1, #a855f7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+      }
+      .role-badge {
+        font-size: 1.5rem;
+        color: var(--accent);
+        border-left: 4px solid var(--accent);
+        padding-left: 15px;
+        margin-bottom: 1.5rem;
+        max-width: 300px;
+        font-weight: 600;
+      }
+      .bio {
+        color: var(--dim);
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        max-width: 570px;
+      }
+      .meta-info {
+        display: flex;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: var(--dim);
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+      }
+      .btn-group {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 12px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .btn-main {
+        background: linear-gradient(135deg, #bae6fd, #c4b5fd);
+        color: #000;
+      }
+      .btn-outline {
+        border: 1px solid #334155;
+        color: #fff;
+      }
+      .btn:hover,
+      .btn:focus {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        outline: none;
+      }
+      .profile-box {
+        position: relative;
+        flex-shrink: 0;
+        z-index: 1;
+      }
+      }
+      .image-ring {
+        width: clamp(300px, 35vw, 450px);
+        height: clamp(300px, 35vw, 450px);
+        border-radius: 50%;
+        border: 4px solid var(--accent);
+        overflow: hidden;
+        box-shadow: 0 0 40px 10px var(--accent), 0 0 60px var(--brand);
+        animation: glow-border 2s infinite alternate;
+      }
+      @keyframes glow-border {
+        0% { box-shadow: 0 0 40px 10px var(--accent), 0 0 60px rgba(139,92,246,0.15); }
+        100% { box-shadow: 0 0 60px 20px var(--brand), 0 0 80px rgba(74,222,128,0.25); }
+      }
+      }
+      .image-ring img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        border-radius: 50%;
+        border-radius: 50%;
+      }
+      .fresher-tag {
+        position: absolute;
+        bottom: 10%;
+        right: 10%;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1.25rem;
+        user-select: none;
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 5px 15px;
+        border-radius: 8px;
+      }
+      .section-label {
+        padding: 80px 8% 20px;
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      /* Auto-scrolling Slider */
+
+      .auto-scroll-slider {
+        position: relative;
+        overflow: hidden;
+        margin: 0 8%;
+        background: var(--card);
+        border-radius: 16px;
+        border: 1px solid #30363d;
+        padding: 20px 0 60px 0;
+      }
+
+      .slider-track {
+        display: flex;
+        width: max-content;
+        animation: scroll-left 30s linear infinite;
+      }
+
+      .slider-track:hover {
+        animation-play-state: paused;
+      }
+
+      .card {
+        min-width: 320px;
+        background: var(--card);
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid #30363d;
+        transition: 0.3s ease;
+        margin-right: 25px;
+        flex-shrink: 0;
+        cursor: default;
+        box-shadow: none;
+        animation: none;
+      }
+      .card:hover,
+      .card:focus-within {
+        border-color: var(--accent);
+        background: #1c2128;
+        outline: none;
+      }
+      .card h3 {
+        color: var(--accent);
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+      }
+      .card h4 {
+        color: #fff;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .card ul {
+        list-style: none;
+      }
+      .card li {
+        color: var(--dim);
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+        position: relative;
+        padding-left: 20px;
+      }
+      .card li::before {
+        content: "▹";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+
+      @keyframes scroll-left {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(-50%));
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          flex-direction: column-reverse;
+          text-align: center;
+          height: auto;
+          padding: 100px 5%;
+        }
+        .meta-info {
+          justify-content: center;
+        }
+        .btn-group {
+          justify-content: center;
+        }
+        .role-badge {
+          border: none;
+          padding: 0;
+          margin-bottom: 0.7rem;
+        }
+        .profile-box {
+          margin-bottom: 40px;
+        }
+        .auto-scroll-slider {
+          margin: 0 5%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <div class="hero-content" tabindex="0">
+        <p class="hello">Hello, I'm</p>
+        <h1>NARUBOINA <br /><span class="gradient-text">SATISH KUMAR</span></h1>
+
+        <div class="role-badge">Freelancer & Full Stack Web Developer</div>
+
+        <p class="bio">
+          Specializing in building scalable Java applications and AI-driven data
+          pipelines. Currently advancing in Full Stack Web Development (Jan
+          2026) with deep expertise in AWS Cloud infrastructure and Machine
+          Learning.
+        </p>
+
+        <div class="meta-info" aria-label="Contact Information">
+          <span>📍 Bengaluru, Karnataka</span>
+          <span
+            >✉️
+            <a
+              href="mailto:nsxy09@gmail.com"
+              style="color: var(--dim); text-decoration: none"
+              aria-label="Email"
+              >nsxy09@gmail.com</a
+            ></span
+          >
+          <span>📞 +91 9014174623</span>
+        </div>
+
+        <div class="btn-group">
+          <a
+            href="mailto:nsxy09@gmail.com"
+            class="btn btn-main"
+            aria-label="Get in Touch via Email"
+            >Get In Touch</a
+          >
+          <a
+            href="https://github.com/NSatish08"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+            aria-label="View GitHub Projects"
+            >View Projects</a
+          >
+          <button
+            id="downloadResumeBtn"
+            class="btn btn-main"
+            style="background: var(--accent); color: var(--bg); border: none"
+          >
+            Download Resume
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="profile-box"
+        aria-label="Profile image of Satish Kumar"
+        tabindex="0"
+      >
+        <div class="image-ring">
+          <img
+            src="https://image2url.com/r2/default/images/1770611636663-21ddcba8-ff19-4d14-96af-7ce2976b4bf0.jpeg"
+            alt="Naruboina Satish Kumar"
+          />
+        </div>
+        <div class="fresher-tag" aria-label="Fresher">Fresher</div>
+      </div>
+    </section>
+
+    <h2 class="section-label" tabindex="0">Projects</h2>
+    <div
+      class="auto-scroll-slider"
+      aria-label="Portfolio projects auto-scrolling slider"
+      tabindex="0"
+      role="list"
+    >
+      <div class="slider-track" aria-hidden="true">
+        <!-- Unique project cards (first copy) -->
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Web Development Portfolio</h3>
+          <ul>
+            <li>
+              10+ mini-projects: Currency Converter, Task Manager, Weather App
+            </li>
+            <li>Mastered DOM manipulation with HTML, CSS, JavaScript</li>
+          </ul>
+        </article>
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Credit Score Prediction</h3>
+          <ul>
+            <li>Machine learning pipeline for credit risk classification</li>
+            <li>
+              Optimized data processing with feature engineering & class
+              balancing
+            </li>
+          </ul>
+        </article>
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Air Quality Dashboard</h3>
+          <ul>
+            <li>Real-time interactive dashboard visualizing global AQI data</li>
+            <li>
+              Visualized pollutant trends using AI & data science analytics
+            </li>
+          </ul>
+        </article>
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Visualizing Housing Market Trends</h3>
+          <ul>
+            <li>
+              Data pipeline analyzing real estate fluctuations using Python &
+              Power BI
+            </li>
+          </ul>
+        </article>
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Digital Conversion of South Indian Board Game</h3>
+          <ul>
+            <li>
+              Converted traditional game rules into JavaScript & HTML
+              algorithmic logic
+            </li>
+          </ul>
+        </article>
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Tech Startup Website Hosting</h3>
+          <ul>
+            <li>
+              Configured & managed AWS EC2 Instances for high-performance web
+              apps
+            </li>
+          </ul>
+        </article>
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Implemented Client-Server Models</h3>
+          <ul>
+            <li>
+              Ensured secure and scalable data transfer for web applications
+            </li>
+          </ul>
+        </article>
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Cyber Security Projects</h3>
+          <ul>
+            <li>
+              Mastered Cyber Security Fundamentals & Network Safety techniques
+            </li>
+          </ul>
+        </article>
+        <article class="card" role="listitem" tabindex="0">
+          <h3>Anomaly_System_Ns7</h3>
+          <ul>
+            <li>
+              Hybrid Cybersecurity + Data Analytics system monitoring Instagram
+              activity
+            </li>
+            <li>
+              Produces interactive Bar, Pie and Radar charts for usage & anomaly
+              analysis
+            </li>
+            <li>
+              Generates downloadable PDF reports of analyses and visualizations
+            </li>
+            <li>
+              <a
+                href="https://github.com/NSatish08/Anomaly_System_Ns7"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: var(--accent); text-decoration: none"
+                >View repository on GitHub</a
+              >
+            </li>
+          </ul>
+        </article>
+
+        <!-- Repeated copy for seamless continuous scroll -->
+        <article class="card">
+          <h3>Web Development Portfolio</h3>
+          <ul>
+            <li>
+              10+ mini-projects: Currency Converter, Task Manager, Weather App
+            </li>
+            <li>Mastered DOM manipulation with HTML, CSS, JavaScript</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Credit Score Prediction</h3>
+          <ul>
+            <li>Machine learning pipeline for credit risk classification</li>
+            <li>
+              Optimized data processing with feature engineering & class
+              balancing
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Air Quality Dashboard</h3>
+          <ul>
+            <li>Real-time interactive dashboard visualizing global AQI data</li>
+            <li>
+              Visualized pollutant trends using AI & data science analytics
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Visualizing Housing Market Trends</h3>
+          <ul>
+            <li>
+              Data pipeline analyzing real estate fluctuations using Python &
+              Power BI
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Digital Conversion of South Indian Board Game</h3>
+          <ul>
+            <li>
+              Converted traditional game rules into JavaScript & HTML
+              algorithmic logic
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Tech Startup Website Hosting</h3>
+          <ul>
+            <li>
+              Configured & managed AWS EC2 Instances for high-performance web
+              apps
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Implemented Client-Server Models</h3>
+          <ul>
+            <li>
+              Ensured secure and scalable data transfer for web applications
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Cyber Security Projects</h3>
+          <ul>
+            <li>
+              Mastered Cyber Security Fundamentals & Network Safety techniques
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Anomaly_System_Ns7</h3>
+          <ul>
+            <li>
+              Hybrid Cybersecurity + Data Analytics system monitoring Instagram
+              activity
+            </li>
+            <li>
+              Produces interactive Bar, Pie and Radar charts for usage & anomaly
+              analysis
+            </li>
+            <li>
+              Generates downloadable PDF reports of analyses and visualizations
+            </li>
+            <li>
+              <a
+                href="https://github.com/NSatish08/Anomaly_System_Ns7"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: var(--accent); text-decoration: none"
+                >View repository on GitHub</a
+              >
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <h2 class="section-label" tabindex="0">Professional Experience</h2>
+    <div
+      class="module-row"
+      role="list"
+      aria-label="Professional experiences"
+      style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        justify-content: center;
+        margin: 40px 0;
+      "
+    >
+      <div
+        class="card"
+        role="listitem"
+        tabindex="0"
+        style="
+          border: 2px solid var(--brand);
+          box-shadow:
+            0 0 24px 6px var(--brand),
+            0 0 40px rgba(139, 92, 246, 0.15);
+          animation: glow-border-exp 2s infinite alternate;
+        "
+      >
+        <h3 style="color: var(--accent)">Full Stack Web Development Intern</h3>
+        <h4 style="color: var(--brand)">Tap Academy (Jan 2026 - Present)</h4>
+        <ul>
+          <li>
+            Currently working on frontend and backend projects using modern
+            frameworks
+          </li>
+          <li>Learning cloud deployment and scalable app design</li>
+        </ul>
+      </div>
+      <div
+        class="card"
+        role="listitem"
+        tabindex="0"
+        style="
+          border: 2px solid var(--accent);
+          box-shadow:
+            0 0 24px 6px var(--accent),
+            0 0 40px rgba(74, 222, 128, 0.15);
+          animation: glow-border-exp 2s infinite alternate-reverse;
+        "
+      >
+        <h3 style="color: var(--accent)">Data Analytics Intern</h3>
+        <h4 style="color: var(--brand)">SmartBridge (APSCHE)</h4>
+        <ul>
+          <li>Developed end-to-end data pipelines using Python</li>
+          <li>Analyzed real estate fluctuations and housing market trends</li>
+        </ul>
+      </div>
+      <div
+        class="card"
+        role="listitem"
+        tabindex="0"
+        style="
+          border: 2px solid var(--brand);
+          box-shadow:
+            0 0 24px 6px var(--brand),
+            0 0 40px rgba(139, 92, 246, 0.15);
+          animation: glow-border-exp 2s infinite alternate;
+        "
+      >
+        <h3 style="color: var(--accent)">Web Development Intern</h3>
+        <h4 style="color: var(--brand)">Cognifyz Technologies</h4>
+        <ul>
+          <li>
+            Managed AWS EC2 instances for hosting high-performance web apps
+          </li>
+          <li>
+            Implemented secure Client-Server models for scalable data transfer
+          </li>
+        </ul>
+      </div>
+      <div
+        class="card"
+        role="listitem"
+        tabindex="0"
+        style="
+          border: 2px solid var(--accent);
+          box-shadow:
+            0 0 24px 6px var(--accent),
+            0 0 40px rgba(74, 222, 128, 0.15);
+          animation: glow-border-exp 2s infinite alternate-reverse;
+        "
+      >
+        <h3 style="color: var(--accent)">Power BI Intern</h3>
+        <h4 style="color: var(--brand)">Cognifyz Technologies</h4>
+        <ul>
+          <li>Created real-time interactive dashboards for global AQI data</li>
+          <li>Visualized pollutant trends using advanced AI/DS analytics</li>
+        </ul>
+      </div>
+      <div
+        class="card"
+        role="listitem"
+        tabindex="0"
+        style="
+          border: 2px solid var(--brand);
+          box-shadow:
+            0 0 24px 6px var(--brand),
+            0 0 40px rgba(139, 92, 246, 0.15);
+          animation: glow-border-exp 2s infinite alternate;
+        "
+      >
+        <h3 style="color: var(--accent)">Cyber Security Intern</h3>
+        <h4 style="color: var(--brand)">CDST Informatics Pvt Ltd</h4>
+        <ul>
+          <li>Mastered Cyber Security Fundamentals and Network Safety</li>
+          <li>Ensured secure frontend-to-cloud server communication</li>
+        </ul>
+      </div>
+    </div>
+    <style>
+      @keyframes glow-border {
+        0% {
+          box-shadow:
+            0 0 40px 10px var(--accent),
+            0 0 60px var(--brand);
+        }
+        100% {
+          box-shadow:
+            0 0 60px 20px var(--brand),
+            0 0 80px var(--accent);
+        }
+      }
+    </style>
+
+    <h2 class="section-label" tabindex="0">Technical Stack & Education</h2>
+    <div
+      class="stack-section"
+      style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        justify-content: center;
+        margin: 40px 0;
+      "
+    >
+      <div
+        class="stack-card"
+        style="
+          background: var(--card);
+          border-radius: 16px;
+          box-shadow: 0 4px 24px rgba(74, 222, 128, 0.08);
+          padding: 32px 24px;
+          min-width: 260px;
+          max-width: 320px;
+          text-align: center;
+        "
+      >
+        <div style="font-size: 2.5rem; margin-bottom: 12px">💻</div>
+        <h3 style="color: var(--accent); margin-bottom: 12px">Development</h3>
+        <div style="color: var(--dim); font-size: 1.1rem">
+          Java & Spring Boot<br />
+          Python & JavaScript<br />
+          HTML5, CSS3 & DOM Manipulation
+        </div>
+      </div>
+      <div
+        class="stack-card"
+        style="
+          background: var(--card);
+          border-radius: 16px;
+          box-shadow: 0 4px 24px rgba(139, 92, 246, 0.08);
+          padding: 32px 24px;
+          min-width: 260px;
+          max-width: 320px;
+          text-align: center;
+        "
+      >
+        <div style="font-size: 2.5rem; margin-bottom: 12px">🤖</div>
+        <h3 style="color: var(--accent); margin-bottom: 12px">Data & AI</h3>
+        <div style="color: var(--dim); font-size: 1.1rem">
+          Machine Learning (Credit Score Prediction)<br />
+          Power BI & Tableau<br />
+          Prompt Engineering
+        </div>
+      </div>
+      <div
+        class="stack-card"
+        style="
+          background: var(--card);
+          border-radius: 16px;
+          box-shadow: 0 4px 24px rgba(139, 92, 246, 0.08);
+          padding: 32px 24px;
+          min-width: 260px;
+          max-width: 320px;
+          text-align: center;
+        "
+      >
+        <div style="font-size: 2.5rem; margin-bottom: 12px">🎓</div>
+        <h3 style="color: var(--accent); margin-bottom: 12px">Education</h3>
+        <div style="color: var(--dim); font-size: 1.1rem">
+          KORMCE, Kadapa<br />
+          B.Tech (AI & DS): 2023-2026<br />
+          Current GPA: 75%
+        </div>
+      </div>
+      <div
+        class="stack-card"
+        style="
+          background: var(--card);
+          border-radius: 16px;
+          box-shadow: 0 4px 24px rgba(139, 92, 246, 0.08);
+          padding: 32px 24px;
+          min-width: 260px;
+          max-width: 320px;
+          text-align: center;
+        "
+      >
+        <div style="font-size: 2.5rem; margin-bottom: 12px">🏆</div>
+        <h3 style="color: var(--accent); margin-bottom: 12px">Achievements</h3>
+        <div style="color: var(--dim); font-size: 1.1rem">
+          Symposium Participant: Cynosure 2k24, SVU<br />
+          5+ Tech Fest Paper Presentations
+        </div>
+      </div>
+    </div>
+
+    <footer
+      style="
+        text-align: center;
+        padding: 60px;
+        color: #444;
+        border-top: 1px solid #1f2937;
+      "
+      tabindex="0"
+    >
+      &copy; <span id="currentYear">2026</span> Naruboina Satish Kumar |
+      Freelancer & Full Stack Web Developer Portfolio
+    </footer>
+
+    <script>
+      // Update copyright year dynamically
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+      // Resume download
+      document
+        .getElementById("downloadResumeBtn")
+        .addEventListener("click", function () {
+          window.location.href = "/download-resume";
+        });
+    </script>
+  </body>
+</html>
